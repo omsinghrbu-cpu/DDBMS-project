@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #070b14;
+  color: #aebbd6;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(900px 500px at 80% -10%, rgba(34,211,238,0.06), transparent 60%),
+    radial-gradient(700px 400px at 0% 0%, rgba(163,230,53,0.05), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+  background-attachment: fixed;
+}
+
+/* Thin dark scrollbars */
+*::-webkit-scrollbar { height: 8px; width: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: #1e2a44; border-radius: 8px; }
+*::-webkit-scrollbar-thumb:hover { background: #28395c; }
+
+@layer components {
+  .lab-card {
+    @apply rounded-xl border border-lab-border bg-lab-panel/80 backdrop-blur-sm shadow-lg shadow-black/30;
+  }
+  .lab-card-hover {
+    @apply transition-colors hover:border-lab-border2 hover:bg-lab-panel2;
+  }
+  .lab-btn {
+    @apply inline-flex items-center gap-2 rounded-lg border border-lab-border bg-lab-panel2 px-3 py-1.5 text-sm font-medium text-lab-text transition-all hover:border-lab-border2 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .lab-btn-accent {
+    @apply border-lab-lime3/40 bg-lab-lime3/10 text-lab-lime hover:bg-lab-lime3/20 hover:border-lab-lime3/70 hover:shadow-glow;
+  }
+  .lab-btn-cyan {
+    @apply border-cyan-400/30 bg-cyan-400/10 text-lab-cyan hover:bg-cyan-400/20 hover:border-cyan-400/60;
+  }
+  .lab-btn-danger {
+    @apply border-rose-500/30 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 hover:border-rose-500/60;
+  }
+  .lab-input {
+    @apply rounded-md border border-lab-border bg-lab-bg/60 px-2.5 py-1.5 text-sm text-lab-text font-mono outline-none transition-colors focus:border-lab-lime3/60 focus:ring-1 focus:ring-lab-lime3/30;
+  }
+  .lab-chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-mono transition-all cursor-pointer select-none;
+  }
+  .lab-th {
+    @apply sticky top-0 z-10 bg-lab-panel2/95 backdrop-blur px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-lab-muted border-b border-lab-border;
+  }
+  .lab-td {
+    @apply px-3 py-1.5 text-sm font-mono text-lab-text border-b border-lab-border/60 whitespace-nowrap;
+  }
+  .lab-tab {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent px-3 py-1.5 text-sm font-medium text-lab-text2 transition-all hover:text-lab-text hover:bg-lab-panel2/60;
+  }
+  .lab-tab-active {
+    @apply border-lab-lime3/50 bg-lab-lime3/10 text-lab-lime shadow-glow;
+  }
+  .lab-section-title {
+    @apply text-lg font-bold tracking-tight text-white;
+  }
+  .lab-mono {
+    @apply font-mono text-sm;
+  }
+}
+
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .print-block { display: block !important; }
+}
